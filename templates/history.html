@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block heading %}Scan History{% endblock %}
+
+{% block content %}
+<section class="card reveal">
+  <div class="toolbar">
+    <div class="search-box">
+      <svg><use href="#i-search"/></svg>
+      <input id="search" type="search" placeholder="Search URLs…" autocomplete="off" aria-label="Search URLs">
+    </div>
+    <div class="segmented" id="level-filter">
+      <button type="button" class="active" data-level="">All</button>
+      <button type="button" data-level="High Risk">High</button>
+      <button type="button" data-level="Suspicious">Suspicious</button>
+      <button type="button" data-level="Low Risk">Low</button>
+    </div>
+    <span class="spacer"></span>
+    <a class="btn ghost sm" href="{{ url_for('api.history_export') }}" download><svg><use href="#i-download"/></svg>Export CSV</a>
+    {% if not public_mode %}<button class="btn ghost sm danger-text" type="button" id="clear-all"><svg><use href="#i-trash"/></svg>Clear all</button>{% endif %}
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table hover">
+      <thead><tr><th>Website URL</th><th>Score</th><th>Result</th><th>Scanned</th><th class="right">Actions</th></tr></thead>
+      <tbody id="history-body"></tbody>
+    </table>
+  </div>
+
+  <div class="pager">
+    <span id="pager-info"></span>
+    <div>
+      <button class="btn ghost sm" type="button" id="prev">Previous</button>
+      <button class="btn ghost sm" type="button" id="next">Next</button>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block overlays %}
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div><p class="eyebrow">Scan report</p><small id="drawer-date"></small></div>
+    <button class="icon-btn" type="button" id="drawer-close" aria-label="Close report"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="drawer-body" id="drawer-body">
+    {% include "_result.html" %}
+  </div>
+</aside>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/report.js') }}"></script>
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

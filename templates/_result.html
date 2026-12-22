@@ -1,0 +1,43 @@
+<div class="blocklist-alert" data-blocklist hidden>
+  <svg><use href="#i-alert"/></svg>
+  <div><strong>Confirmed phishing site</strong><span data-blocklist-text></span></div>
+</div>
+
+<div class="result-top">
+  <div class="gauge" data-gauge>
+    <svg viewBox="0 0 120 120">
+      <circle class="gauge-track" cx="60" cy="60" r="52"/>
+      <circle class="gauge-fill" cx="60" cy="60" r="52" data-gauge-fill/>
+    </svg>
+    <div class="gauge-label"><strong data-score>0</strong><small>/ 100</small></div>
+  </div>
+  <div class="result-summary">
+    <span class="risk-badge" data-badge>Low Risk</span>
+    <h2 data-verdict></h2>
+    <p class="result-url mono" data-url></p>
+    <div class="summary-chips">
+      <span class="chip-stat pass"><svg><use href="#i-check"/></svg><b data-passed>0</b> passed</span>
+      <span class="chip-stat fail"><svg><use href="#i-x"/></svg><b data-failed>0</b> flagged</span>
+      <span class="chip-stat skip" data-skipped-wrap hidden><svg><use href="#i-clock"/></svg><b data-skipped>0</b> unavailable</span>
+      <button class="btn ghost sm" type="button" data-copy><svg><use href="#i-copy"/></svg>Copy report</button>
+    </div>
+  </div>
+</div>
+
+<div class="intel-facts" data-intel hidden></div>
+
+<div class="anatomy" data-anatomy-wrap>
+  <h3>URL anatomy</h3>
+  <div class="anatomy-bar mono" data-anatomy></div>
+</div>
+
+<div class="checks-head">
+  <h3>Security checks</h3>
+  <div class="segmented" data-filter>
+    <button type="button" class="active" data-f="all">All</button>
+    <button type="button" data-f="failed">Flagged</button>
+    <button type="button" data-f="passed">Passed</button>
+  </div>
+</div>
+<div class="checks" data-checks></div>
+<p class="disclaimer"><svg><use href="#i-info"/></svg><span data-note></span></p>

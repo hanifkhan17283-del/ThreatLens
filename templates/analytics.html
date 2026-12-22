@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block heading %}Threat Analytics{% endblock %}
+
+{% block content %}
+<section class="stat-row">
+  <div class="stat-card reveal"><span class="stat-icon blue"><svg><use href="#i-scan"/></svg></span><div><small>Total scans</small><strong data-stat="total">0</strong></div></div>
+  <div class="stat-card reveal"><span class="stat-icon red"><svg><use href="#i-alert"/></svg></span><div><small>High risk</small><strong data-stat="high">0</strong></div></div>
+  <div class="stat-card reveal"><span class="stat-icon amber"><svg><use href="#i-eye"/></svg></span><div><small>Suspicious</small><strong data-stat="medium">0</strong></div></div>
+  <div class="stat-card reveal"><span class="stat-icon green"><svg><use href="#i-check"/></svg></span><div><small>Average score</small><strong data-stat="avg">0</strong></div></div>
+</section>
+
+<div class="grid-2">
+  <section class="card reveal">
+    <div class="card-head"><div><h2>Risk distribution</h2><p>Share of every scan by result.</p></div></div>
+    <div class="donut-wrap">
+      <svg class="donut" viewBox="0 0 42 42" id="donut" role="img" aria-label="Risk distribution chart"></svg>
+      <ul class="legend" id="donut-legend"></ul>
+    </div>
+  </section>
+
+  <section class="card reveal">
+    <div class="card-head"><div><h2>Most common warning signs</h2><p>Checks that failed most often.</p></div></div>
+    <ul class="hbars" id="top-checks"></ul>
+  </section>
+</div>
+
+<section class="card reveal">
+  <div class="card-head">
+    <div><h2>Scan activity</h2><p>Scans per day over the last 14 days (UTC).</p></div>
+    <ul class="legend inline">
+      <li><i class="lvl-low"></i>Low risk</li><li><i class="lvl-medium"></i>Suspicious</li><li><i class="lvl-high"></i>High risk</li>
+    </ul>
+  </div>
+  <div class="columns" id="timeline"></div>
+</section>
+
+<section class="card reveal">
+  <div class="card-head"><div><h2>Most scanned domains</h2><p>With the highest score seen for each.</p></div></div>
+  <div class="table-wrap">
+    <table class="data-table"><thead><tr><th>Domain</th><th>Scans</th><th>Highest score</th></tr></thead><tbody id="top-domains"></tbody></table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}

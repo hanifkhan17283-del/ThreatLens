@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}URL Scanner{% endblock %}
+{% block heading %}URL Security Scanner{% endblock %}
+
+{% block content %}
+<section class="hero reveal">
+  <div class="hero-copy">
+    <p class="hero-tag">Cybersecurity Intelligence</p>
+    <h2>Check a link before you click it.</h2>
+    <p class="lead">ThreatLens runs {{ check_count }} security checks on any web address, including real-time lookups against live phishing blocklists and domain registration records. It explains every warning sign it finds, and suspicious pages are never opened.</p>
+    <div class="hero-points">
+      <span><svg><use href="#i-lock"/></svg> Never visits the link</span>
+      <span><svg><use href="#i-bolt"/></svg> Live threat intelligence</span>
+      <span><svg><use href="#i-eye"/></svg> Explains every flag</span>
+    </div>
+  </div>
+  <img class="hero-logo" src="{{ url_for('static', filename='img/logo-3d.svg') }}" alt="ThreatLens" width="150" height="150">
+</section>
+
+<section class="card scan-card reveal" id="scan-card">
+  <div class="card-head">
+    <div><h2>Scan a website URL</h2><p>Paste a link from an email, SMS or chat message.</p></div>
+    <span class="tag">Real-time</span>
+  </div>
+
+  <form id="scan-form" novalidate>
+    <label for="url-input" class="sr-only">Website URL</label>
+    <div class="input-shell">
+      <svg class="input-icon"><use href="#i-link"/></svg>
+      <input id="url-input" type="text" inputmode="url" placeholder="https://example.com/login" autocomplete="off" spellcheck="false" maxlength="2048">
+      <button class="icon-btn clear-btn" id="clear-btn" type="button" aria-label="Clear" hidden><svg><use href="#i-x"/></svg></button>
+      <button class="btn primary" id="scan-button" type="submit">
+        <span class="btn-label">Analyze URL</span><svg><use href="#i-arrow"/></svg>
+      </button>
+    </div>
+    <div class="live-preview" id="live-preview" hidden aria-live="polite">
+      <span class="lp-label"><span class="pulse-dot sm"></span>Live prediction</span>
+      <div class="lp-meter" id="lp-meter"><span></span></div>
+      <span class="lp-score" id="lp-score"></span>
+      <div class="lp-flags" id="lp-flags"></div>
+    </div>
+    <div class="examples">
+      <span>Try an example:</span>
+      <button type="button" class="chip" data-example="https://github.com/login">github.com/login</button>
+      <button type="button" class="chip" data-example="http://paypal-secure-account.verify-login.xyz/webscr">paypal-secure…xyz</button>
+      <button type="button" class="chip" data-example="http://192.168.4.20:8080/update/invoice.exe">192.168.4.20…exe</button>
+      <button type="button" class="chip" data-example="https://www.g00gle-accounts.com/signin?next=https://evil.example">g00gle-accounts</button>
+    </div>
+    <p class="form-error" id="form-error" role="alert"></p>
+  </form>
+
+  <div class="scanning" id="scanning" hidden>
+    <div class="scan-beam"></div>
+    <div class="scan-steps" id="scan-steps">
+      <span>Parsing URL structure</span>
+      <span>Looking for brand impersonation &amp; lookalikes</span>
+      <span>Matching live phishing blocklists</span>
+      <span>Looking up domain registration age</span>
+      <span>Resolving DNS</span>
+      <span>Calculating risk score</span>
+    </div>
+  </div>
+</section>
+
+<section class="card result-card" id="result" hidden>
+  {% include "_result.html" %}
+</section>
+
+<section class="stat-row">
+  <div class="stat-card reveal"><span class="stat-icon blue"><svg><use href="#i-scan"/></svg></span><div><small>Total scans</small><strong data-stat="total">0</strong></div></div>
+  <div class="stat-card reveal"><span class="stat-icon red"><svg><use href="#i-alert"/></svg></span><div><small>High risk caught</small><strong data-stat="high">0</strong></div></div>
+  <div class="stat-card reveal"><span class="stat-icon amber"><svg><use href="#i-eye"/></svg></span><div><small>Suspicious</small><strong data-stat="medium">0</strong></div></div>
+  <div class="stat-card reveal"><span class="stat-icon green"><svg><use href="#i-check"/></svg></span><div><small>Average score</small><strong data-stat="avg">0</strong></div></div>
+</section>
+
+<section class="card reveal">
+  <div class="card-head">
+    <div><h2>Recent scans</h2><p>Updates live as scans happen.</p></div>
+    <a class="btn ghost sm" href="{{ url_for('pages.history') }}">View all <svg><use href="#i-arrow"/></svg></a>
+  </div>
+  <ul class="recent-list" id="recent-list">
+    <li class="skeleton"></li><li class="skeleton"></li><li class="skeleton"></li>
+  </ul>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/report.js') }}"></script>
+<script src="{{ url_for('static', filename='js/scanner.js') }}"></script>
+{% endblock %}

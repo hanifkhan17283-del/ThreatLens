@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="ThreatLens">
+  <defs>
+    <!-- tile body: lit from the top-left -->
+    <linearGradient id="tl-body" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#36597a"/>
+      <stop offset="0.55" stop-color="#22405c"/>
+      <stop offset="1" stop-color="#162b40"/>
+    </linearGradient>
+    <!-- side wall under the face, gives thickness -->
+    <linearGradient id="tl-side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#11222f"/>
+      <stop offset="1" stop-color="#0a1620"/>
+    </linearGradient>
+    <!-- glossy top highlight -->
+    <linearGradient id="tl-gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- bevel rim: bright top edge fading to dark bottom edge -->
+    <linearGradient id="tl-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fd2ff" stop-opacity="0.75"/>
+      <stop offset="0.5" stop-color="#5aaee8" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.35"/>
+    </linearGradient>
+    <!-- icon strokes: light sky blue to deeper blue -->
+    <linearGradient id="tl-ico" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9dcff"/>
+      <stop offset="1" stop-color="#4aa3e6"/>
+    </linearGradient>
+    <radialGradient id="tl-pupil" cx="0.38" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#d8f0ff"/>
+      <stop offset="0.45" stop-color="#6cbcf2"/>
+      <stop offset="1" stop-color="#2d84c9"/>
+    </radialGradient>
+    <filter id="tl-shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#06121c" flood-opacity="0.45"/>
+    </filter>
+    <filter id="tl-raise" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="2.2" stdDeviation="1.4" flood-color="#04101a" flood-opacity="0.7"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="3" flood-color="#5aaee8" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#tl-shadow)">
+    <rect x="10" y="14" width="108" height="104" rx="28" fill="url(#tl-side)"/>
+    <rect x="10" y="8" width="108" height="104" rx="28" fill="url(#tl-body)"/>
+  </g>
+  <rect x="10.75" y="8.75" width="106.5" height="102.5" rx="27.25" fill="none" stroke="url(#tl-rim)" stroke-width="1.5"/>
+  <path d="M38 9h52a28 28 0 0 1 27.6 23.5C98 40 76 43 64 43S29 40 10.4 32.5A28 28 0 0 1 38 9z" fill="url(#tl-gloss)"/>
+
+  <g filter="url(#tl-raise)" fill="none" stroke="url(#tl-ico)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- scan frame corners -->
+    <path d="M33 47v-6a7 7 0 0 1 7-7h6"/>
+    <path d="M82 34h6a7 7 0 0 1 7 7v6"/>
+    <path d="M95 73v6a7 7 0 0 1-7 7h-6"/>
+    <path d="M46 86h-6a7 7 0 0 1-7-7v-6"/>
+    <!-- eye -->
+    <path d="M42 60s8.5-13 22-13 22 13 22 13-8.5 13-22 13-22-13-22-13z" stroke-width="5.5"/>
+  </g>
+  <circle cx="64" cy="60" r="7.5" fill="url(#tl-pupil)" filter="url(#tl-raise)"/>
+  <circle cx="61.3" cy="57.2" r="2.1" fill="#ffffff" fill-opacity="0.85"/>
+</svg>

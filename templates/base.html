@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ThreatLens: cybersecurity intelligence that checks links for phishing in real time, without ever opening them.">
+  <title>{% block title %}Scanner{% endblock %} · ThreatLens</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/logo-3d.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</head>
+<body{% if public_mode %} data-public="1"{% endif %}>
+
+  {% include "_icons.html" %}
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="{{ url_for('pages.scanner') }}">
+        <img class="brand-logo" src="{{ url_for('static', filename='img/logo-3d.svg') }}" alt="" width="42" height="42">
+        <span class="brand-name"><strong>ThreatLens</strong><small>Cybersecurity Intelligence</small></span>
+      </a>
+
+      <p class="side-label">Workspace</p>
+      <nav class="nav" id="nav">
+        {% set links = [
+          ('scanner', 'pages.scanner', 'i-scan', 'URL Scanner'),
+          ('bulk', 'pages.bulk', 'i-layers', 'Bulk Scan'),
+          ('history', 'pages.history', 'i-clock', 'History'),
+          ('analytics', 'pages.analytics', 'i-chart', 'Analytics'),
+          ('about', 'pages.about', 'i-info', 'How it works'),
+        ] %}
+        {% for key, endpoint, icon, label in links %}
+          <a class="nav-link {% if active == key %}active{% endif %}" href="{{ url_for(endpoint) }}" {% if active == key %}aria-current="page"{% endif %}>
+            <svg><use href="#{{ icon }}"/></svg><span>{{ label }}</span>
+          </a>
+        {% endfor %}
+      </nav>
+
+      <div class="side-card">
+        <div class="pulse-dot"></div>
+        <div>
+          <strong>Real-time protection</strong>
+          <small id="side-intel">{{ check_count }} checks · live threat feeds</small>
+        </div>
+      </div>
+
+      <div class="side-foot">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <svg class="sun"><use href="#i-sun"/></svg><svg class="moon"><use href="#i-moon"/></svg>
+          <span>Theme</span>
+        </button>
+        <small>v{{ app_version }} · {{ db_engine|upper }}</small>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+        <div>
+          <p class="eyebrow">{% block eyebrow %}ThreatLens{% endblock %}</p>
+          <h1>{% block heading %}{% endblock %}</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="status-pill" id="status-pill"><span class="pulse-dot sm"></span><span>System online</span></span>
+        </div>
+      </header>
+
+      <main class="content page-enter">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="footer">
+        <span>ThreatLens · Cybersecurity Intelligence · Information Security Lab Project</span>
+        <span>Scanned pages are never opened.</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+  {% block overlays %}{% endblock %}
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-icon"><svg><use href="#i-alert"/></svg></div>
+      <h3 id="modal-title">Are you sure?</h3>
+      <p id="modal-text"></p>
+      <div class="modal-actions">
+        <button class="btn ghost" data-modal="cancel" type="button">Cancel</button>
+        <button class="btn danger" data-modal="ok" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

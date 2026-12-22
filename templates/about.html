@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}How it works{% endblock %}
+{% block heading %}How ThreatLens Works{% endblock %}
+
+{% block content %}
+<section class="card reveal">
+  <div class="steps-flow">
+    <div class="flow-step"><span class="flow-num">1</span><h3>Parse</h3><p>The URL is split into scheme, subdomain, domain, port, path and query. The page itself is never opened.</p></div>
+    <div class="flow-step"><span class="flow-num">2</span><h3>Inspect</h3><p>{{ check_count }} checks look for attacker patterns and query live phishing blocklists, domain registration (RDAP) and DNS in real time.</p></div>
+    <div class="flow-step"><span class="flow-num">3</span><h3>Score</h3><p>Each failed check adds weighted points. 0–24 is low risk, 25–54 suspicious, 55+ high risk. A blocklist match is always 100.</p></div>
+    <div class="flow-step"><span class="flow-num">4</span><h3>Explain</h3><p>You see every check with a plain-language reason, and the scan is saved to your history.</p></div>
+  </div>
+</section>
+
+<div class="grid-2">
+  <section class="card reveal">
+    <div class="card-head"><div><h2>What gets checked</h2><p>Grouped by category.</p></div></div>
+    <div class="cat-list">
+      <div class="cat"><span class="stat-icon red"><svg><use href="#i-shield"/></svg></span><div><h4>Threat intel (live)</h4><p>Match against live phishing blocklists, domain age from RDAP (brand-new domains are a top phishing signal), and DNS resolution.</p></div></div>
+      <div class="cat"><span class="stat-icon blue"><svg><use href="#i-lock"/></svg></span><div><h4>Connection</h4><p>HTTPS use and unusual ports.</p></div></div>
+      <div class="cat"><span class="stat-icon amber"><svg><use href="#i-globe"/></svg></span><div><h4>Domain</h4><p>IP hosts, punycode, high-abuse TLDs, hyphens, deep subdomains, random-looking names and link shorteners.</p></div></div>
+      <div class="cat"><span class="stat-icon red"><svg><use href="#i-mask"/></svg></span><div><h4>Impersonation</h4><p>Brand names on the wrong domain, lookalike spellings like g00gle, fake domains in subdomains, brand + credential-bait combinations and fake "https" wording.</p></div></div>
+      <div class="cat"><span class="stat-icon green"><svg><use href="#i-code"/></svg></span><div><h4>Structure</h4><p>The '@' trick, very long URLs, '//' redirects, open-redirect parameters, heavy encoding and executable downloads.</p></div></div>
+    </div>
+  </section>
+
+  <section class="card reveal">
+    <div class="card-head"><div><h2>REST API</h2><p>Use ThreatLens from scripts and other apps.</p></div></div>
+    <div class="api-list mono">
+      <div><span class="method post">POST</span>/api/scan <em>{"url": "…"}</em></div>
+      <div><span class="method post">POST</span>/api/scan/bulk <em>{"urls": […]}</em></div>
+      <div><span class="method get">GET</span>/api/history <em>?page=&amp;q=&amp;level=</em></div>
+      <div><span class="method get">GET</span>/api/history/&lt;id&gt;</div>
+      <div><span class="method del">DEL</span>/api/history/&lt;id&gt;</div>
+      <div><span class="method get">GET</span>/api/history/export.csv</div>
+      <div><span class="method post">POST</span>/api/preview <em>instant, not saved</em></div>
+      <div><span class="method get">GET</span>/api/stats</div>
+      <div><span class="method get">GET</span>/api/intel <em>feed status</em></div>
+      <div><span class="method get">GET</span>/api/stream <em>live events (SSE)</em></div>
+      <div><span class="method get">GET</span>/api/health</div>
+    </div>
+    <pre class="code mono">curl -X POST http://127.0.0.1:3050/api/scan \
+  -H "Content-Type: application/json" \
+  -d '{"url": "http://paypal-login.xyz"}'</pre>
+  </section>
+</div>
+
+<section class="card reveal">
+  <div class="card-head"><div><h2>Live threat feeds</h2><p>Downloaded in the background and refreshed automatically.</p></div><span class="tag">Real-time</span></div>
+  <div class="feed-list" id="feed-list"><div class="skeleton"></div></div>
+  <p class="feed-note">Only the domain name is sent to rdap.org and DNS for live lookups. The scanned page is never opened. Set <code>LIVE_CHECKS=0</code> in <code>.env</code> to turn live lookups off.</p>
+</section>
+
+<section class="card reveal callout">
+  <svg><use href="#i-alert"/></svg>
+  <div>
+    <h3>Limitations</h3>
+    <p>ThreatLens is an educational tool. Blocklists only contain phishing sites that someone has already reported, and ThreatLens does not inspect page content, so a clean result is not a guarantee. Always check the sender and type important addresses yourself.</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/about.js') }}"></script>
+{% endblock %}

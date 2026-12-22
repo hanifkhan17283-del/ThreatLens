@@ -1,0 +1,17 @@
+# Render Blueprint: free web service built from the Dockerfile.
+# The database is a free hosted MySQL (e.g. TiDB Cloud Starter); paste its URL as DATABASE_URL.
+services:
+  - type: web
+    name: phishguard
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false          # asked for when you create the Blueprint; never stored in git
+      - key: DB_SSL
+        value: "true"
+      - key: LIVE_CHECKS
+        value: "1"

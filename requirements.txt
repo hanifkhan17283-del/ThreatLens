@@ -1,0 +1,6 @@
+Flask==3.1.0
+python-dotenv==1.0.1
+# MySQL driver (used when DB_ENGINE=mysql); [rsa] enables MySQL 8 default authentication
+PyMySQL[rsa]==1.2.4
+# Production web server (Linux/macOS)
+gunicorn==23.0.0

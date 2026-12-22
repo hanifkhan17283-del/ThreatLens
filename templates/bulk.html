@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Bulk Scan{% endblock %}
+{% block heading %}Bulk URL Scan{% endblock %}
+
+{% block content %}
+<section class="card reveal">
+  <div class="card-head">
+    <div><h2>Scan many links at once</h2><p>Paste up to {{ max_bulk }} URLs, one per line, or load a .txt / .csv file.</p></div>
+    <span class="tag" id="line-count">0 / {{ max_bulk }}</span>
+  </div>
+  <form id="bulk-form" novalidate>
+    <label for="bulk-input" class="sr-only">URLs to scan</label>
+    <textarea id="bulk-input" class="mono" rows="9" spellcheck="false"
+      placeholder="https://github.com&#10;http://secure-login-paypal.top/verify&#10;bit.ly/3xyzAbc"></textarea>
+    <div class="form-actions">
+      <label class="btn ghost file-btn"><svg><use href="#i-file"/></svg>Load file<input type="file" id="bulk-file" accept=".txt,.csv,text/plain,text/csv" hidden></label>
+      <button type="button" class="btn ghost" id="bulk-clear"><svg><use href="#i-x"/></svg>Clear</button>
+      <span class="spacer"></span>
+      <button type="submit" class="btn primary" id="bulk-button"><span class="btn-label">Scan all</span><svg><use href="#i-arrow"/></svg></button>
+    </div>
+    <p class="form-error" id="bulk-error" role="alert"></p>
+  </form>
+  <div class="progress" id="bulk-progress" hidden><div></div></div>
+</section>
+
+<section class="card" id="bulk-results" hidden>
+  <div class="card-head">
+    <div><h2>Results</h2><p id="bulk-summary"></p></div>
+    <button type="button" class="btn ghost sm" id="bulk-export"><svg><use href="#i-download"/></svg>Download CSV</button>
+  </div>
+  <div class="mini-bars" id="bulk-bars"></div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>URL</th><th>Score</th><th>Result</th><th>Top warning</th></tr></thead>
+      <tbody id="bulk-body"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/bulk.js') }}"></script>
+{% endblock %}

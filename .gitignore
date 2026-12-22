@@ -1,0 +1,10 @@
+.venv/
+venv/
+.venv-mac/
+__pycache__/
+.pytest_cache/
+.vscode/
+instance/
+.env
+*.pyc
+.env.*.backup
